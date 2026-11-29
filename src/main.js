@@ -28,6 +28,12 @@ import { initScrub } from './ui/scrub.js';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const motionOK = !reduceMotion;
 
+/* Motion postcards: under reduced motion the loop stays paused on its first
+   frame — the caption still carries the information. */
+if (reduceMotion) {
+  document.querySelectorAll('.plate video').forEach((video) => video.pause());
+}
+
 // τ → 0 under reduced motion: the rig still reports position, it just never eases.
 const rig = createScrollRig({ tau: reduceMotion ? 0.0001 : 0.09 });
 const scrub = initScrub({ rig, motionOK });

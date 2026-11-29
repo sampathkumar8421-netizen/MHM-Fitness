@@ -946,3 +946,69 @@
       min-height: var(--tap-min);
     }
   }
+
+  /* --- 10 plates ------------------------------------------------------- */
+  /* Same well system as the programs grid: hairline cuts in a raised band,
+     ink cards inside. Media is cropped to one portrait ratio so the three
+     sources (3:2, 3:4, 4:3) read as a set. */
+  .plates__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hairline);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: var(--line);
+    border: var(--hairline) solid var(--line);
+  }
+
+  .plate {
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+    padding: var(--space-md);
+    background-color: var(--ink);
+  }
+
+  .plate__media {
+    margin: 0;
+    overflow: hidden;
+    border: var(--hairline) solid var(--line);
+    background-color: var(--ink-soft);
+  }
+
+  .plate__media video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .plate__media video {
+      transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    .plate:hover .plate__media video {
+      transform: scale(1.04);
+    }
+  }
+
+  .plate__cap {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin: 0;
+    color: var(--text-mute);
+  }
+
+  .plate__cap-dim {
+    color: var(--text-faint);
+    text-align: right;
+  }
+
+  @media (min-width: 64rem) {
+    .plates__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
